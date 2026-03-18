@@ -1,0 +1,57 @@
+[workspace]
+authors = ["Author <author@example.com>"]
+channels = ["conda-forge"]
+name = "ip-workspace"
+platforms = ["linux-64"]
+version = "1.0.0"
+
+[tasks]
+
+[dependencies]
+
+[feature.base_python.dependencies]
+python = "3.14.*"
+
+[feature.seg-t1.pypi-dependencies]
+portalocker = "*"
+
+[feature.statistics.dependencies]
+h5py = "*"
+packaging = "*"
+pandas = "*"
+
+[feature.statistics.pypi-dependencies]
+portalocker = "*"
+scikit-learn = "*"
+
+[feature.pipeline.pypi-dependencies]
+portalocker = "*"
+jsonschema = "*"
+nvitop = "*"
+
+[feature.reportgeneration.dependencies]
+pandas = "*"
+
+[feature.reportgeneration.pypi-dependencies]
+portalocker = "*"
+parmap = "*"
+weasyprint = "*"
+jsonschema = "*"
+matplotlib = "*"
+scipy = "*"
+itk = "*"
+simpleitk = "*"
+jinja2 = "*"
+
+[feature.ioconverter.pypi-dependencies]
+portalocker = "*"
+itk = "*"
+pydicom = "*"
+
+[environments]
+env-full = ["base_python", "pipeline", "ioconverter", "seg-t1", "statistics", "reportgeneration"]
+env-seg-t1 = ["base_python", "seg-t1"]
+env-statistics = ["base_python", "statistics"]
+env-reportgeneration = ["base_python", "reportgeneration"]
+env-pipeline = ["base_python", "pipeline", "ioconverter"]
+env-ioconverter = ["base_python", "ioconverter"]
