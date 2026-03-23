@@ -11,5 +11,5 @@ docker build -t ${docker_img_name} scripts/docker_build_environment
 mkdir -p $(pwd)/.cache/rattler
 
 rm -rf *.deb
-docker run -i --rm -u `id -u`:`id -g` -h ${HOSTNAME}-docker --net=host -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro -v $(pwd)/.cache/rattler:/home/$USER/.cache/rattler -v $(pwd):/builddir ${docker_img_name} /builddir/scripts/builddeb.sh $@
+docker run -i --rm -u `id -u`:`id -g` -h ${HOSTNAME}-docker --net=host -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro -v $(pwd)/.cache/rattler:$HOME/.cache/rattler -v $(pwd):/builddir ${docker_img_name} /builddir/scripts/builddeb.sh $@
 #docker run -it -u `id -u`:`id -g` -h ${HOSTNAME}-docker --net=host -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro -v $(pwd)/mounts/opt:/opt -v $(pwd)/mounts/builddir:/builddir  -v $(pwd)/scripts:/builddir/scripts -v $(pwd)/approved_files:/builddir/approved_files -v $(pwd)/downloads:/builddir/downloads ${docker_img_name} bash
