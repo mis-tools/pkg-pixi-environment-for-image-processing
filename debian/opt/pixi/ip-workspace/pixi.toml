@@ -48,6 +48,12 @@ portalocker = "*"
 itk = "*"
 pydicom = "*"
 
+[feature.pipeline-testing.pypi-dependencies]
+pytest = "*"
+allure-pytest = "*"
+pytest-xdist = "*"
+flake8 = "*"
+
 [environments]
 env-full = ["base_python", "pipeline", "ioconverter", "seg-t1", "statistics", "reportgeneration"]
 env-seg-t1 = ["base_python", "seg-t1"]
@@ -55,3 +61,4 @@ env-statistics = ["base_python", "statistics"]
 env-reportgeneration = ["base_python", "reportgeneration"]
 env-pipeline = ["base_python", "pipeline", "ioconverter"]
 env-ioconverter = ["base_python", "ioconverter"]
+env-pipeline-testing = ["base_python", "pipeline", "ioconverter", "seg-t1", "statistics", "reportgeneration", "pipeline-testing"]

@@ -109,6 +109,18 @@ install_locked_env_full:
     ./pixi install --locked -m {{ws}} --environment env-full
 
 
-install_env_all: install_env_full install_env_seg_t1 install_env_statistics install_env_reportgeneration install_env_pipeline install_env_ioconverter
+add_feature_pipeline_testing: init
+    ./pixi add -q -m {{ws}} --feature pipeline-testing --pypi \
+    pytest allure-pytest pytest-xdist flake8
+add_env_pipeline_testing: add_feature_base_python add_feature_seg_t1 add_feature_statistics add_feature_pipeline add_feature_reportgeneration add_feature_ioconverter add_feature_pipeline_testing
+    ./pixi workspace -q -m {{ws}} environment add env-pipeline-testing \
+    --feature base_python --feature pipeline --feature ioconverter --feature seg-t1 --feature statistics --feature reportgeneration --feature pipeline-testing
+install_env_pipeline_testing: add_env_pipeline_testing
+    ./pixi install -m {{ws}} --environment env-pipeline-testing
+install_locked_env_pipeline_testing:
+    ./pixi install --locked -m {{ws}} --environment env-pipeline-testing
 
-install_locked_env_all: install_locked_env_full install_locked_env_seg_t1 install_locked_env_statistics install_locked_env_reportgeneration install_locked_env_pipeline install_locked_env_ioconverter
+
+install_env_all: install_env_full install_env_seg_t1 install_env_statistics install_env_reportgeneration install_env_pipeline install_env_ioconverter install_env_pipeline_testing
+
+install_locked_env_all: install_locked_env_full install_locked_env_seg_t1 install_locked_env_statistics install_locked_env_reportgeneration install_locked_env_pipeline install_locked_env_ioconverter install_locked_env_pipeline_testing
