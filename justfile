@@ -66,6 +66,7 @@ install_locked_env_ioconverter:
 
 add_feature_reportgeneration: init
     ./pixi add -q -m {{ws}} --feature reportgeneration \
+    pango \
     pandas
     ./pixi add -q -m {{ws}} --feature reportgeneration --pypi \
     portalocker \

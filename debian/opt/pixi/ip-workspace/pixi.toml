@@ -30,6 +30,7 @@ jsonschema = "*"
 nvitop = "*"
 
 [feature.reportgeneration.dependencies]
+pango = "*"
 pandas = "*"
 
 [feature.reportgeneration.pypi-dependencies]
